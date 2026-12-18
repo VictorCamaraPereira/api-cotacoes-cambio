@@ -47,6 +47,15 @@ app/static/     front (HTML/CSS/JS puro, gráfico em canvas)
 tests/          84 testes pytest (núcleo + API)
 ```
 
+## Decisão de persistência: nenhuma necessária
+
+Uso público, sem conta. **Não há `localStorage` nem banco**: a série
+histórica é determinística (semente por moeda+dia), então qualquer
+instância regenera os mesmos valores sem guardar nada — banco/Blob só
+adicionaria custo e estado pra sincronizar sem ganhar nada. Se um dia
+ligar numa API de câmbio real com cache/histórico próprio, aí sim
+entra persistência no servidor.
+
 ## Limitações honestas
 
 - Cotações **não são reais** — é demonstração de desenho de API, não fonte pra decisão financeira.
