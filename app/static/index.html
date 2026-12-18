@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Gazeta do Câmbio — Cotações e Conversão</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="faixa-aviso">⚠ EDIÇÃO DEMONSTRATIVA — cotações geradas localmente (mock), não são valores reais de mercado</div>
+<header class="cabecalho">
+  <p class="linha-data" id="linha-data">São Paulo · mesa de câmbio</p>
+  <h1>A Gazeta do Câmbio</h1>
+  <p class="slogan">“Quem converte sem olhar a cotação, paga o spread calado.”</p>
+  <p class="resumo" id="resumo">Apurando o pregão…</p>
+</header>
+
+<main>
+  <section class="coluna-principal">
+    <h2>Quadro de cotações <span class="contra">— contra o real (R$)</span></h2>
+    <table id="quadro">
+      <thead><tr><th>Moeda</th><th>Compra</th><th>Venda</th><th>Hoje</th><th>30 dias</th><th>Mín–Máx 30d</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="nota">Clique numa moeda pra ver o histórico no gráfico ao lado. Compra = quanto a casa paga; venda = quanto a casa cobra.</p>
+
+    <h2 class="mt">Ranking do período</h2>
+    <div class="periodos" role="group" aria-label="Período do ranking">
+      <button data-dias="7">7 dias</button><button data-dias="30" class="ativo">30 dias</button><button data-dias="90">90 dias</button>
+    </div>
+    <ol id="ranking" class="ranking"></ol>
+  </section>
+
+  <aside class="coluna-lateral">
+    <section class="caixa conversor">
+      <h2>Conversor da mesa</h2>
+      <label>Valor <input id="conv-valor" type="number" min="0" step="any" value="100"></label>
+      <div class="par">
+        <label>De <select id="conv-de"></select></label>
+        <button id="conv-inverter" title="Inverter moedas" type="button">⇄</button>
+        <label>Para <select id="conv-para"></select></label>
+      </div>
+      <button id="conv-btn" class="btn">Converter</button>
+      <p class="resultado" id="conv-resultado">—</p>
+      <p class="taxa" id="conv-taxa"></p>
+    </section>
+
+    <section class="caixa">
+      <h2 id="grafico-titulo">Histórico</h2>
+      <canvas id="grafico" width="520" height="220"></canvas>
+      <p class="nota" id="grafico-nota"></p>
+      <div class="periodos" role="group" aria-label="Período do gráfico">
+        <button data-gdias="7">7d</button><button data-gdias="30" class="ativo">30d</button><button data-gdias="90">90d</button>
+      </div>
+    </section>
+
+    <section class="caixa api">
+      <h2>Para desenvolvedores</h2>
+      <ul>
+        <li><code>GET /api/cotacoes</code></li>
+        <li><code>GET /api/cotacao/USD</code></li>
+        <li><code>GET /api/converter?de=USD&amp;para=BRL&amp;valor=100</code></li>
+        <li><code>GET /api/historico/EUR?dias=90</code></li>
+        <li><code>GET /api/ranking?dias=30</code></li>
+        <li><code>GET /docs</code> — Swagger</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<footer>A Gazeta do Câmbio · FastAPI + front puro · fonte dos dados: <code>mock-local-demonstrativo</code></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

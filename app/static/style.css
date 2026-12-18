@@ -1,0 +1,50 @@
+:root{--papel:#f4efe2;--tinta:#1c1a15;--verde:#14532d;--verde-claro:#e3ecdd;--vermelho:#9b2226;--linha:#b9ae94}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:Georgia,'Times New Roman',serif}
+.faixa-aviso{background:var(--vermelho);color:#fff;text-align:center;font-family:'Courier New',monospace;
+  font-weight:bold;font-size:13px;padding:7px 10px;letter-spacing:.4px}
+.cabecalho{text-align:center;padding:20px 16px 14px;border-bottom:5px double var(--tinta);max-width:1180px;margin:0 auto}
+.linha-data{font-family:'Courier New',monospace;font-size:12px;text-transform:uppercase;letter-spacing:2px;margin:0}
+h1{font-size:56px;margin:6px 0 2px;font-weight:900;letter-spacing:-1px}
+.slogan{font-style:italic;margin:0;color:#4a463c}
+.resumo{font-family:'Courier New',monospace;font-size:13px;border-top:1px solid var(--linha);
+  border-bottom:1px solid var(--linha);padding:6px;margin:14px auto 0;max-width:820px}
+main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.55fr 1fr;gap:30px;padding:22px 18px 30px}
+h2{font-size:24px;border-bottom:3px solid var(--tinta);padding-bottom:5px;margin:0 0 12px}
+h2.mt{margin-top:30px}.contra{font-size:15px;font-style:italic;font-weight:normal}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:'Courier New',monospace;font-size:11px;text-transform:uppercase;letter-spacing:1px;
+  text-align:right;padding:7px 8px;border-bottom:2px solid var(--tinta)}
+th:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--linha);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--verde-claro)}
+tbody tr.selecionada{background:var(--verde-claro);box-shadow:inset 4px 0 0 var(--verde)}
+.moeda b{font-family:'Courier New',monospace}.moeda small{display:block;color:#5c574a;font-style:italic}
+.alta{color:var(--verde);font-weight:bold}.baixa{color:var(--vermelho);font-weight:bold}
+.nota{font-size:13px;font-style:italic;color:#5c574a}
+.periodos{display:flex;gap:6px;margin:8px 0}
+.periodos button{font-family:'Courier New',monospace;font-weight:bold;background:transparent;
+  border:1.5px solid var(--tinta);padding:5px 12px;cursor:pointer}
+.periodos button.ativo{background:var(--tinta);color:var(--papel)}
+.ranking{columns:2;font-size:15px;padding-left:22px}
+.ranking li{margin:5px 0;break-inside:avoid}
+.ranking .cod{font-family:'Courier New',monospace;font-weight:bold}
+.caixa{border:2px solid var(--tinta);padding:16px 18px;margin-bottom:22px;background:#fbf7ea;
+  box-shadow:4px 4px 0 rgba(28,26,21,.18)}
+.caixa h2{font-size:20px}
+.conversor label{display:block;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.conversor input,.conversor select{width:100%;margin-top:4px;padding:9px;font-size:17px;font-family:'Courier New',monospace;
+  background:#fff;border:1.5px solid var(--linha)}
+.par{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+#conv-inverter{font-size:20px;background:var(--verde);color:#fff;border:none;width:42px;height:42px;cursor:pointer;margin-bottom:10px}
+.btn{width:100%;background:var(--verde);color:#fff;font-family:Georgia,serif;font-size:18px;font-weight:bold;
+  padding:11px;border:none;cursor:pointer;letter-spacing:.5px}
+.btn:hover{background:#0d3d20}
+.resultado{font-size:30px;font-weight:900;text-align:center;margin:14px 0 2px;color:var(--verde)}
+.taxa{text-align:center;font-family:'Courier New',monospace;font-size:12px;margin:0}
+canvas{width:100%;height:auto;background:#fffdf4;border:1px solid var(--linha)}
+.api ul{list-style:none;padding:0;margin:0;font-size:13.5px}
+.api li{margin:7px 0}.api code{background:var(--verde-claro);padding:2px 6px;font-size:12.5px}
+footer{text-align:center;border-top:5px double var(--tinta);padding:16px;font-style:italic;font-size:13px;max-width:1180px;margin:0 auto}
+@media(max-width:860px){main{grid-template-columns:1fr}h1{font-size:38px}.ranking{columns:1}}
